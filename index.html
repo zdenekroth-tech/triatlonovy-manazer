@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Triatlonový manažer</title>
+<meta name="claude:search" content="Česká manažerská hra o triatlonu. Hráč otevírá bedny s kartami výbavy a formy, slučuje je do vzácnějších kusů a řídí strategii závodu na mapě trati shora: tempo, dravost, občerstvení a volbu kol. Sportovní manažer, triathlon manager s loot bednami jen za herní peníze.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap"><link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<header class="top"><div class="wrap"><h1>Triatlonový manažer</h1>
+<div class="st"><b id="tS"></b>sezona a závod</div><div class="st"><b id="tM"></b>rozpočet</div><div class="st"><b id="tR"></b>reputace</div></div></header>
+<div class="scene"><canvas id="cv" aria-label="Animace závodníka"></canvas><div class="chip" id="chip" hidden></div><button id="view" hidden></button><div class="over" id="over"><div class="wrap"><div class="big" id="oT"></div><p id="oP"></p></div></div></div>
+
+<div id="home">
+<nav><div class="wrap"><div role="tablist" style="display:flex"><button role="tab" id="n0" data-t="0">Bedny</button><button role="tab" id="n1" data-t="1">Závodník</button><button role="tab" id="n2" data-t="2">Sezona</button></div><button id="czm" style="margin-left:auto">Test: Czechman</button><button class="go" id="train" style="margin-left:0">Na start závodu</button></div></nav>
+<main class="wrap">
+<section id="p0"><h2>Bedny</h2><p class="mut sub">Bednu dostanete za každý závod a další koupíte za prémie. Lepší umístění znamená lepší bednu. Platí se jen herními penězi.</p><div class="crs" id="crs"></div></section>
+<section id="p1" hidden><div class="row"><h2>Závodník</h2><input id="nm" maxlength="18" aria-label="Jméno závodníka" style="flex:0 1 260px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;padding:4px 12px;font-weight:700"></div>
+<div id="skills" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px"></div>
+<div class="row" style="margin-top:20px"><h2 style="margin-right:auto">Výbava</h2><button id="fall">Sloučit vše</button></div><p class="mut">Nejlepší kus se nasadí sám. Tři stejné kusy sloučíte do jednoho o stupeň vzácnějšího.</p><div class="gear" id="gear"></div></section>
+<section id="p2" hidden><h2>Kalendář závodů</h2><div class="cal" id="cal"></div><h2>Historie závodů</h2><div class="scroll" id="hist"></div>
+<div class="row" style="margin-top:36px"><button id="reset">Začít novou kariéru</button><span class="mut">Hra se ukládá v tomto prohlížeči.</span></div></section>
+</main></div>
+<div id="open" role="dialog" aria-label="Otevřená bedna" hidden></div>
+
+<section id="race" class="wrap" hidden style="padding-block:6px 48px">
+<div id="brief" hidden></div><div id="live"><div class="prog" id="prog"></div><div class="two"><div>
+<div class="hud"><div><div class="big" id="hP"></div>pořadí</div><div><div class="big" id="hG"></div><span id="hL"></span></div><div><div class="big" id="hC"></div>čas závodu</div></div>
+<div class="res2"><div class="sk"><div><span>Energie</span><span id="hE"></span></div><div class="bar"><i id="hB"></i></div></div><div class="sk"><div><span>Tekutiny</span><span id="hE2"></span></div><div class="bar"><i id="hB2"></i></div></div></div>
+<div class="ctl"><span>Tempo</span><div class="seg" id="tempo"></div><span>Dravost</span><div class="seg" id="agr"></div><span>Další stanice</span><div class="seg" id="ord"></div></div>
+<p class="mut" id="tip" style="margin:4px 0 10px;min-height:3em"></p>
+<div class="row"><button id="gel" class="buy"></button><button id="auto"></button><div class="row spd" id="spd"></div></div>
+<ul class="log" id="say" aria-live="polite"></ul></div>
+<div class="scroll"><table><thead><tr><th>#</th><th>Závodník</th><th>Úsek</th><th>Odstup</th></tr></thead><tbody id="lb"></tbody></table></div></div></div>
+<div id="res" hidden></div></section>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/map.js"></script>
+<script src="js/czechman.js"></script>
+<script src="js/main.js"></script>
+</body></html>
